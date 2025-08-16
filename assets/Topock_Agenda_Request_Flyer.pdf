@@ -1,0 +1,18 @@
+This file should contain a PDF version of the flyer.
+
+To generate this PDF:
+1. Open assets/flyer.html in a web browser
+2. Use browser print functionality (Ctrl+P or Cmd+P)
+3. Select "Save as PDF" as the destination
+4. Save as "Topock_Agenda_Request_Flyer.pdf"
+
+The PDF flyer should contain:
+- Header: "COMMUNITY ACTION: DEMAND CONSOLIDATION DISCUSSIONS"
+- Meeting info: "Thursday, August 21st at 4:00 p.m."
+- Email list (all six addresses)
+- Full email template
+- QR code placeholder
+- Legal references: A.R.S. § 38-431.02; A.R.S. § 15-459
+
+Use the HTML template in assets/flyer.html as the source.
+The PDF format is ideal for printing and sharing via email.

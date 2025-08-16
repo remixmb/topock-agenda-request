@@ -1,0 +1,17 @@
+This file should contain a square PNG image of the flyer (1080x1080 pixels).
+
+To generate this PNG:
+1. Open assets/flyer_square.html in a web browser
+2. The HTML is already set to 1080x1080 dimensions
+3. Take a screenshot or use browser print-to-PNG functionality
+4. Save as "Topock_Agenda_Request_Flyer_Square.png"
+
+The square flyer should contain:
+- Header: "Community Action: Demand Consolidation Discussions"
+- Meeting info: "Thursday, August 21st at 4:00 p.m."
+- Two-column layout with email list and template
+- QR code placeholder
+- Footer with legal references
+
+Use the HTML template in assets/flyer_square.html as the source.
+This format is optimized for Instagram, Facebook, and other social media platforms.
