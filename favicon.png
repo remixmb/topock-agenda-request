@@ -1,0 +1,8 @@
+# This is a placeholder for favicon.png
+# In a real implementation, you would convert the SVG to PNG using a tool like:
+# - Online converters (favicon.io, realfavicongenerator.net)
+# - Command line tools (ImageMagick, Inkscape)
+# - Design software (Figma, Adobe Illustrator)
+
+# The SVG favicon.svg file contains the actual favicon design
+# For now, browsers will use the SVG version
