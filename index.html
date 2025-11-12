@@ -262,18 +262,27 @@
       min-height: 200px;
       background: var(--bg-primary);
       color: var(--text-primary);
-      border: 1px solid var(--border-color);
+      border: 2px solid var(--border-color);
       border-radius: var(--radius-small);
       padding: 1rem;
       font-family: inherit;
       font-size: 0.9rem;
       line-height: 1.5;
       resize: vertical;
+      transition: var(--transition);
+      cursor: text;
+    }
+
+    textarea:hover {
+      border-color: var(--accent-secondary);
+      background: var(--card-bg);
     }
 
     textarea:focus {
       outline: 2px solid var(--accent-primary);
       outline-offset: 2px;
+      border-color: var(--accent-primary);
+      background: var(--card-bg);
     }
 
 
@@ -468,10 +477,14 @@
       <h1>Request Agenda Item – Topock ESD #12</h1>
       <p class="muted">Arizona Open Meeting Law requires items to be on the agenda to be discussed. Use this tool to
         request the Board add topics to upcoming meeting agendas.</p>
-      <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem;">Check the <a href="https://www.topockschool.com" style="color: var(--accent-secondary);" target="_blank">district website</a> for the next scheduled meeting date and time.</p>
+      <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem;">📅 Check the <a href="https://www.topockazschool.com" style="color: var(--accent-secondary);" target="_blank" rel="noopener">district website</a> for the next scheduled meeting date and time before sending.</p>
     </header>
 
     <main class="main-content">
+      <div class="email-button-note" style="margin-bottom: 1.5rem;">
+        <p><strong>ℹ️ About This Tool:</strong> This form helps you quickly send a formal request to add items to the school board meeting agenda. The template below focuses on consolidation discussions, but you can edit it for any topic you'd like the board to consider.</p>
+      </div>
+
       <h2>📧 Send Your Request (2 minutes)</h2>
 
       <!-- Step 1: Personal Information Form -->
@@ -514,8 +527,7 @@
           <div class="step-title">📝 Your Personalized Email Template</div>
         </div>
         <div class="step-content">
-          <p class="step-description">This is what will be sent to the school board. Your information will automatically
-            fill in below.</p>
+          <p class="step-description">This template is pre-filled for consolidation discussions, but you can edit it directly to request any topic. Your personal information will automatically fill in at the bottom.</p>
           <textarea id="template" aria-label="Personalized email template">Dear Superintendent Lee and President Gardner,
 
 Pursuant to A.R.S. § 38-431.02 (Arizona Open Meeting Law), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
@@ -531,6 +543,9 @@ Respectfully,
 [Your Full Name]
 [Your Address]
 [Your Phone Number]</textarea>
+          <div class="email-button-note" style="margin-top: 1rem;">
+            <p><strong>✏️ Tip:</strong> Click in the box above to edit the template for any agenda topic you want to request, not just consolidation.</p>
+          </div>
         </div>
 
         <!-- Step 3: Email Addresses -->
@@ -553,6 +568,10 @@ Respectfully,
             <div class="step-title">🚀 Send Your Request</div>
           </div>
           <div class="step-content">
+            <div class="email-button-note" style="margin-bottom: 1rem;">
+              <p><strong>⏰ Before Sending:</strong> Make sure you've checked the <a href="https://www.topockazschool.com" style="color: var(--accent-secondary);" target="_blank" rel="noopener">district website</a> for the next scheduled meeting date.</p>
+            </div>
+
             <p class="step-description">Choose how you want to send your request:</p>
 
             <div class="btn-row">
@@ -622,29 +641,11 @@ ${phoneNumber}`;
 
     // Update mailto link function
     function updateMailtoLink() {
-      const fullName = document.getElementById('fullName').value || '[Your Full Name]';
-      const address = document.getElementById('address').value || '[Your Address]';
-      const phoneNumber = document.getElementById('phoneNumber').value || '[Your Phone Number]';
-
-      const template = `Dear Superintendent Lee and President Gardner,
-
-Pursuant to A.R.S. § 38-431.02 (Arizona Open Meeting Law), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
-
-Agenda Item Requested:
-"Discussion and possible action regarding consolidation of Topock Elementary School District #12 with an adjoining district, including but not limited to Mohave Valley Elementary School District #16, pursuant to A.R.S. § 15-459."
-
-As a community member, I believe it is critical that the Governing Board openly deliberate this issue, given the district's declining enrollment and rising tax burdens. Consolidation discussions are necessary to ensure transparency and responsible decision-making for our students and taxpayers.
-
-Please confirm receipt of this request and advise whether it will be included on an upcoming meeting agenda.
-
-Respectfully,
-${fullName}
-${address}
-${phoneNumber}`;
-
-      const encodedTemplate = encodeURIComponent(template);
+      // Use the current value of the textarea to support custom edits
+      const templateTextarea = document.getElementById('template');
+      const encodedTemplate = encodeURIComponent(templateTextarea.value);
       const mailtoBtn = document.getElementById('mailtoBtn');
-      mailtoBtn.href = `mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Consolidation%20Discussions&body=${encodedTemplate}`;
+      mailtoBtn.href = `mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting&body=${encodedTemplate}`;
     }
 
     // Copy function
@@ -672,6 +673,9 @@ ${phoneNumber}`;
       document.getElementById('fullName').addEventListener('input', updateTemplate);
       document.getElementById('address').addEventListener('input', updateTemplate);
       document.getElementById('phoneNumber').addEventListener('input', updateTemplate);
+
+      // Template textarea event listener - update mailto link when user edits template
+      document.getElementById('template').addEventListener('input', updateMailtoLink);
 
       // Copy button event listeners
       document.getElementById('copy-template').addEventListener('click', () =>

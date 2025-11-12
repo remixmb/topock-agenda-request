@@ -11,16 +11,20 @@ This tool simplifies the process for Topock, Arizona residents to exercise their
 ## ✨ **Features**
 
 - **One-click email**: Pre-filled mailto link with all six district officials
+- **Editable template**: Pre-filled for consolidation discussions but fully customizable for any agenda topic
 - **Copy tools**: Buttons to copy email template and address list
 - **Mobile-first design**: Optimized for phones and tablets
 - **Legal compliance**: References to Arizona Open Meeting Law (A.R.S. § 38-431.02) and consolidation statute (A.R.S. § 15-459)
+- **Privacy-focused**: All data stays on your device - nothing is stored or transmitted
 - **No external dependencies**: Pure HTML, CSS, and vanilla JavaScript
 
 ## 📅 **Meeting Information**
 
 - **District**: Topock Elementary School District #12 (Topock, Arizona)
+- **Location**: 5083 Tule Dr, Topock, AZ 86436
+- **Phone**: (928) 768-3344
 - **Officials**: Superintendent, Board President, Board Members, Business Manager, School Contact
-- **Check**: Visit the [district website](https://www.topockschool.com) for upcoming meeting dates and times
+- **Check**: Visit the [district website](https://www.topockazschool.com) for upcoming meeting dates and times
 
 ## 🚀 **Deployment on GitHub Pages**
 
@@ -74,10 +78,11 @@ topock-agenda-request/
 ## 📧 **How It Works**
 
 1. **Resident visits the page** on their phone or computer
-2. **Clicks "Send Pre-Filled Email"** to open their email app
-3. **Email is pre-filled** with all officials, subject, and template
-4. **Resident adds their name/contact info** and sends
-5. **Board receives request** to add consolidation discussions to agenda
+2. **Fills in personal information** (name, address, phone) which auto-populates the template
+3. **Reviews and edits the template** - pre-filled for consolidation but customizable for any topic
+4. **Clicks "Send Pre-Filled Email"** to open their email app with everything ready
+5. **Clicks send** in their email app
+6. **Board receives request** to add the topic to the meeting agenda
 
 ## 🎨 **Design Philosophy**
 
