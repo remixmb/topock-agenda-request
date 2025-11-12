@@ -1,6 +1,8 @@
 # Topock – Request Agenda Item
 
-A simple, mobile-first tool that makes it extremely easy for Topock community members to email the school district and request adding "Consolidation Discussions" to the Governing Board agenda.
+A simple, mobile-first tool that makes it extremely easy for Topock community members to email the school district and request adding topics to the Governing Board agenda.
+
+**Note**: This is an evergreen tool designed to work for any upcoming meeting, not tied to a specific date.
 
 ## 🎯 **Purpose**
 
@@ -17,8 +19,8 @@ This tool simplifies the process for Topock, Arizona residents to exercise their
 ## 📅 **Meeting Information**
 
 - **District**: Topock Elementary School District #12 (Topock, Arizona)
-- **Next Meeting**: Thursday, August 21st at 4:00 p.m.
 - **Officials**: Superintendent, Board President, Board Members, Business Manager, School Contact
+- **Check**: Visit the [district website](https://www.topockschool.com) for upcoming meeting dates and times
 
 ## 🚀 **Deployment on GitHub Pages**
 
@@ -60,6 +62,9 @@ topock-agenda-request/
 ├── README.md                     # This file
 ├── .gitignore                    # Git ignore rules
 ├── DEPLOYMENT.md                 # Deployment verification checklist
+├── archive/                      # Historical versions
+│   ├── README.md                # Archive documentation
+│   └── index-august-21-2024.html # Original version for August 21, 2024 meeting
 └── assets/                       # Asset templates (not required for deployment)
     ├── flyer.html               # HTML template for generating flyers
     ├── flyer_square.html        # HTML template for square flyers
@@ -95,6 +100,10 @@ By simplifying the process, this tool helps:
 - **Ensure transparency** in school board decisions
 - **Empower residents** to exercise their legal rights
 - **Build community engagement** around important issues
+
+## 🗄️ **Archive**
+
+This tool is now evergreen and works for any upcoming meeting. Historical versions targeting specific meeting dates are preserved in the `archive/` directory for reference. See `archive/README.md` for details.
 
 ---
 
