@@ -7,7 +7,7 @@
   <title>Topock – Request Agenda Item</title>
   <meta name="description"
     content="Simple tool for Topock residents to request items be added to the Governing Board meeting agenda." />
-  
+
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="icon" type="image/png" href="favicon.png" />
@@ -21,17 +21,15 @@
       --card-bg: #121821;
       --card-bg-alt: #0f1620;
       --text-primary: #e8eef6;
-      --text-muted: #a2b3c7;
+      --text-muted: #b8cde0;
       --accent-primary: #4fb477;
       --accent-secondary: #3aaed8;
       --border-color: #1e2a3a;
-      --code-bg: #0b1018;
       --code-text: #d0e2ff;
       --radius: 16px;
       --radius-small: 12px;
       --radius-large: 999px;
       --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-      --transition: all 0.2s ease;
     }
 
     /* Reset and Base Styles */
@@ -47,6 +45,19 @@
       color: var(--text-primary);
       line-height: 1.6;
       min-height: 100vh;
+    }
+
+    /* Screen-reader only utility */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     /* Mobile-First Layout */
@@ -90,17 +101,6 @@
       font-size: 0.95rem;
     }
 
-    .pill {
-      display: inline-block;
-      padding: 0.5rem 1rem;
-      border-radius: var(--radius-large);
-      background: var(--accent-primary);
-      color: #061018;
-      font-weight: 600;
-      font-size: 0.9rem;
-      margin: 0.5rem 0;
-    }
-
     /* Main Content */
     .main-content {
       background: linear-gradient(180deg, var(--card-bg), var(--card-bg-alt));
@@ -109,6 +109,33 @@
       padding: 1.5rem;
       margin: 1rem 0;
       box-shadow: var(--shadow);
+    }
+
+    .main-content > h2 {
+      margin-bottom: 1.25rem;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    /* Info box — used sparingly, once at the top */
+    .info-box {
+      background: rgba(58, 174, 216, 0.08);
+      border: 1px solid var(--accent-secondary);
+      border-radius: var(--radius-small);
+      padding: 1rem 1.125rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .info-box p + p {
+      margin-top: 0.5rem;
     }
 
     /* Step Container Structure */
@@ -122,30 +149,32 @@
     }
 
     .step-header {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      padding: 1rem 1.5rem;
+      background: var(--accent-secondary);
+      padding: 0.875rem 1.25rem;
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: 0.875rem;
     }
 
     .step-number {
       background: rgba(255, 255, 255, 0.2);
       color: white;
-      width: 2rem;
-      height: 2rem;
+      width: 1.875rem;
+      height: 1.875rem;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 1.1rem;
+      font-size: 1rem;
+      flex-shrink: 0;
     }
 
     .step-title {
       color: white;
-      font-size: 1.2rem;
+      font-size: 1.1rem;
       font-weight: 700;
+      margin: 0;
     }
 
     .step-content {
@@ -155,20 +184,11 @@
     .step-description {
       color: var(--text-muted);
       font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-      text-align: center;
+      margin-bottom: 1.25rem;
       line-height: 1.5;
     }
 
-    .main-content h2 {
-      margin-bottom: 1.25rem;
-      font-size: 1.3rem;
-      color: var(--text-primary);
-      text-align: center;
-    }
-
     /* Form Fields */
-
     .form-grid {
       display: grid;
       gap: 1rem;
@@ -201,7 +221,7 @@
       padding: 0.75rem;
       font-family: inherit;
       font-size: 0.95rem;
-      transition: var(--transition);
+      transition: border-color 0.2s ease;
     }
 
     .form-group input:focus {
@@ -219,29 +239,23 @@
       grid-column: 1 / -1;
     }
 
-    /* Compact Privacy Notice */
-    .privacy-notice-compact {
+    /* Inline field error — always in flow, empty when no error */
+    .field-error {
+      color: #f08080;
+      font-size: 0.82rem;
+      margin-top: 0.35rem;
+      min-height: 1.2em;
+    }
+
+    /* Privacy note — inline, not a box */
+    .privacy-inline {
       grid-column: 1 / -1;
-      background: rgba(58, 174, 216, 0.08);
-      border: 1px solid var(--accent-secondary);
-      border-radius: var(--radius-small);
-      padding: 0.75rem;
-      margin-bottom: 1rem;
-      text-align: center;
-    }
-
-    .privacy-notice-compact p {
-      margin: 0;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      line-height: 1.3;
+      padding-top: 0.25rem;
     }
 
-
-
-
-
-    /* Code Blocks */
+    /* Code Block (email list) */
     .code {
       background: var(--bg-primary);
       color: var(--code-text);
@@ -253,7 +267,8 @@
       font-size: 0.85rem;
       line-height: 1.4;
       border: 1px solid var(--border-color);
-      word-break: break-all;
+      overflow-wrap: break-word;
+      word-break: break-word;
     }
 
     /* Textarea */
@@ -269,7 +284,7 @@
       font-size: 0.9rem;
       line-height: 1.5;
       resize: vertical;
-      transition: var(--transition);
+      transition: border-color 0.2s ease;
       cursor: text;
     }
 
@@ -285,29 +300,24 @@
       background: var(--card-bg);
     }
 
-
-
-    /* Buttons - Mobile First */
-    .btn-row {
+    /* Buttons */
+    .btn-primary-row {
       display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      margin: 1.5rem 0;
+      margin: 1.25rem 0 0.75rem;
     }
 
-    @media (min-width: 480px) {
-      .btn-row {
-        flex-direction: row;
-        flex-wrap: wrap;
-        justify-content: center;
-      }
+    .btn-secondary-row {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .btn {
       appearance: none;
       border: none;
       border-radius: var(--radius-large);
-      padding: 1rem 1.5rem;
+      padding: 1rem 1.75rem;
       font-weight: 700;
       font-size: 1rem;
       background: var(--accent-primary);
@@ -318,87 +328,59 @@
       gap: 0.5rem;
       align-items: center;
       justify-content: center;
-      transition: var(--transition);
-      min-height: 56px;
-      /* Larger touch target for mobile */
+      transition: filter 0.2s ease, transform 0.2s ease;
+      min-height: 52px;
       width: 100%;
     }
 
     @media (min-width: 480px) {
       .btn {
         width: auto;
-        min-width: 160px;
+        min-width: 180px;
       }
     }
 
     .btn.secondary {
       background: var(--accent-secondary);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      min-height: 44px;
+      width: auto;
     }
 
     .btn.ghost {
       background: transparent;
       color: var(--text-primary);
       border: 2px solid var(--border-color);
+      padding: 0.75rem 1.25rem;
+      font-size: 0.9rem;
+      min-height: 44px;
+      width: auto;
     }
 
     .btn:hover {
       filter: brightness(1.1);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .btn:active {
       transform: translateY(0);
     }
 
-    .btn:focus {
+    .btn:focus-visible {
       outline: 3px solid var(--accent-primary);
       outline-offset: 2px;
     }
 
-    /* Footer */
-    footer {
+    /* Fallback note below buttons */
+    .send-note {
+      font-size: 0.85rem;
       color: var(--text-muted);
-      margin-top: 2rem;
-      text-align: center;
-      font-size: 0.9rem;
-      padding: 1rem 0;
-      border-top: 1px solid var(--border-color);
+      margin-top: 1rem;
+      line-height: 1.5;
     }
 
-    /* Utility Classes */
-    .muted {
-      color: var(--text-muted);
-    }
-
-    .text-center {
-      text-align: center;
-    }
-
-
-
-    .legal-note-secondary {
-      margin-top: 0.5rem !important;
-      font-size: 0.8rem !important;
-    }
-
-    /* Email Button Note */
-    .email-button-note {
-      background: rgba(58, 174, 216, 0.1);
-      border: 1px solid var(--accent-secondary);
-      border-radius: var(--radius-small);
-      padding: 1rem;
-      margin: 1.5rem 0;
-      text-align: center;
-    }
-
-    .email-button-note p {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Subtle Legal Note */
+    /* Legal Context */
     .legal-note-subtle {
       background: rgba(162, 179, 199, 0.05);
       border: 1px solid var(--border-color);
@@ -411,6 +393,35 @@
     .legal-note-subtle p {
       margin: 0;
       font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .legal-note-subtle p + p {
+      margin-top: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    /* Links */
+    .link-accent {
+      color: var(--accent-secondary);
+    }
+
+    /* Footer */
+    footer {
+      color: var(--text-muted);
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.85rem;
+      padding: 1rem 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    footer p + p {
+      margin-top: 0.4rem;
+    }
+
+    /* Utility */
+    .muted {
       color: var(--text-muted);
     }
 
@@ -432,7 +443,7 @@
       }
     }
 
-    /* Animation Keyframes */
+    /* Copy Notification */
     @keyframes slideIn {
       from {
         transform: translateX(100%);
@@ -445,13 +456,12 @@
       }
     }
 
-    /* Copy Notification */
     .copy-notification {
       position: fixed;
       top: 20px;
       right: 20px;
       background: var(--accent-primary);
-      color: white;
+      color: #061018;
       padding: 0.75rem 1.5rem;
       border-radius: var(--radius-small);
       font-weight: 600;
@@ -472,39 +482,38 @@
 </head>
 
 <body>
+  <!-- Persistent live region for copy confirmations; must exist before content is added -->
+  <div id="copy-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <div class="container">
     <header>
       <h1>Request Agenda Item – Topock ESD #12</h1>
-      <p class="muted">Arizona Open Meeting Law requires items to be on the agenda to be discussed. Use this tool to
-        request the Board add topics to upcoming meeting agendas.</p>
-      <p class="muted" style="font-size: 0.85rem; margin-top: 0.5rem;">📅 Check the <a href="https://www.topockazschool.com" style="color: var(--accent-secondary);" target="_blank" rel="noopener">district website</a> for the next scheduled meeting date and time before sending.</p>
+      <p class="muted">Arizona Open Meeting Law gives community members the right to request items be added to the Governing Board meeting agenda.</p>
     </header>
 
     <main class="main-content">
-      <div class="email-button-note" style="margin-bottom: 1.5rem;">
-        <p><strong>ℹ️ About This Tool:</strong> This form helps you quickly send a formal request to add items to the school board meeting agenda. The template below focuses on consolidation discussions, but you can edit it for any topic you'd like the board to consider.</p>
+      <!-- Single consolidated info box -->
+      <div class="info-box">
+        <p><strong>About this tool:</strong> Fill in your information, review the email template, then send your request to the school board. The template is prepared for a consolidation discussion — you're welcome to edit it for any agenda topic.</p>
+        <p>Before sending, check the <a href="https://www.topockazschool.com" class="link-accent" target="_blank" rel="noopener" aria-label="Topock district website (opens in new tab)">district website</a> for the next scheduled meeting date.</p>
       </div>
 
-      <h2>📧 Send Your Request (2 minutes)</h2>
+      <h2>Send Your Request</h2>
 
-      <!-- Step 1: Personal Information Form -->
+      <!-- Step 1: Personal Information -->
       <div class="step-container">
         <div class="step-header">
-          <div class="step-number">1</div>
-          <div class="step-title">📝 Your Information</div>
+          <span class="step-number" aria-hidden="true">1</span>
+          <h3 class="step-title">Your Information</h3>
         </div>
         <div class="step-content">
-          <p class="step-description">Fill in your details below to personalize the email template</p>
+          <p class="step-description">Your details will appear automatically at the bottom of the email template.</p>
 
           <div class="form-grid">
-            <!-- Compact Privacy Notice -->
-            <div class="privacy-notice-compact">
-              <p>🔒 <strong>Privacy:</strong> Your info stays on your device - nothing is stored or transmitted.</p>
-            </div>
-
             <div class="form-group">
-              <label for="fullName">Full Name *</label>
-              <input type="text" id="fullName" placeholder="Enter your full name" required>
+              <label for="fullName">Full Name <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
+              <input type="text" id="fullName" placeholder="Enter your full name" required aria-required="true" aria-describedby="fullName-error">
+              <span id="fullName-error" class="field-error" role="alert" aria-atomic="true"></span>
             </div>
 
             <div class="form-group">
@@ -514,28 +523,30 @@
 
             <div class="form-group form-group-full">
               <label for="address">Address</label>
-              <input type="text" id="address" placeholder="Enter your address in Topock, AZ">
+              <input type="text" id="address" placeholder="Your address in Topock, AZ">
             </div>
+
+            <p class="privacy-inline"><strong>Privacy:</strong> Your information stays on your device — nothing is stored or sent anywhere. You control what goes in your email before you send it.</p>
           </div>
         </div>
       </div>
 
-      <!-- Step 2: Personalized Email Template -->
+      <!-- Step 2: Email Template -->
       <div class="step-container">
         <div class="step-header">
-          <div class="step-number">2</div>
-          <div class="step-title">📝 Your Personalized Email Template</div>
+          <span class="step-number" aria-hidden="true">2</span>
+          <h3 class="step-title">Review &amp; Edit Template</h3>
         </div>
         <div class="step-content">
-          <p class="step-description">This template is pre-filled for consolidation discussions, but you can edit it directly to request any topic. Your personal information will automatically fill in at the bottom.</p>
-          <textarea id="template" aria-label="Personalized email template">Dear Superintendent Lee and President Gardner,
+          <p class="step-description">Click in the box below to edit for any agenda topic. Your name, address, and phone will fill in automatically at the bottom.</p>
+          <textarea id="template" aria-label="Email template — editable">Dear Superintendent Lee and President Gardner,
 
-Pursuant to A.R.S. § 38-431.02 (Arizona Open Meeting Law), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
+Pursuant to Arizona Open Meeting Law (A.R.S. § 38-431.02), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
 
 Agenda Item Requested:
 "Discussion and possible action regarding consolidation of Topock Elementary School District #12 with an adjoining district, including but not limited to Mohave Valley Elementary School District #16, pursuant to A.R.S. § 15-459."
 
-As a community member, I believe it is critical that the Governing Board openly deliberate this issue, given the district's declining enrollment and rising tax burdens. Consolidation discussions are necessary to ensure transparency and responsible decision-making for our students and taxpayers.
+Given the district's declining enrollment and rising per-pupil costs, I believe a public board discussion on this matter is warranted to ensure transparency and responsible stewardship of public resources.
 
 Please confirm receipt of this request and advise whether it will be included on an upcoming meeting agenda.
 
@@ -543,147 +554,146 @@ Respectfully,
 [Your Full Name]
 [Your Address]
 [Your Phone Number]</textarea>
-          <div class="email-button-note" style="margin-top: 1rem;">
-            <p><strong>✏️ Tip:</strong> Click in the box above to edit the template for any agenda topic you want to request, not just consolidation.</p>
-          </div>
         </div>
+      </div>
 
-        <!-- Step 3: Email Addresses -->
-        <div class="step-container">
-          <div class="step-header">
-            <div class="step-number">3</div>
-            <div class="step-title">📧 Who to Send To</div>
-          </div>
-          <div class="step-content">
-            <p class="step-description">These are the school board officials who will receive your request:</p>
-            <pre class="code"
-              id="emails">klee@topockschool.com, jgardner@topockschool.com, dspiegel@topockschool.com, cjuarez@topockschool.com, lhewlett@topockschool.com, tinabobo@topockschool.com</pre>
-          </div>
+      <!-- Step 3: Email Addresses -->
+      <div class="step-container">
+        <div class="step-header">
+          <span class="step-number" aria-hidden="true">3</span>
+          <h3 class="step-title">Who to Send To</h3>
         </div>
-
-        <!-- Step 4: Take Action -->
-        <div class="step-container">
-          <div class="step-header">
-            <div class="step-number">4</div>
-            <div class="step-title">🚀 Send Your Request</div>
-          </div>
-          <div class="step-content">
-            <div class="email-button-note" style="margin-bottom: 1rem;">
-              <p><strong>⏰ Before Sending:</strong> Make sure you've checked the <a href="https://www.topockazschool.com" style="color: var(--accent-secondary);" target="_blank" rel="noopener">district website</a> for the next scheduled meeting date.</p>
-            </div>
-
-            <p class="step-description">Choose how you want to send your request:</p>
-
-            <div class="btn-row">
-              <a id="mailtoBtn" class="btn"
-                href="mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Consolidation%20Discussions&body=Dear%20Superintendent%20Lee%20and%20President%20Gardner%2C%0A%0APursuant%20to%20A.R.S.%20%C2%A7%2038-431.02%20%28Arizona%20Open%20Meeting%20Law%29%2C%20I%20respectfully%20request%20that%20the%20following%20item%20be%20placed%20on%20the%20agenda%20for%20the%20next%20Governing%20Board%20meeting%20of%20Topock%20Elementary%20School%20District%20%2312%3A%0A%0AAgenda%20Item%20Requested%3A%0A%E2%80%9CDiscussion%20and%20possible%20action%20regarding%20consolidation%20of%20Topock%20Elementary%20School%20District%20%2312%20with%20an%20adjoining%20district%2C%20including%20but%20not%20limited%20to%20Mohave%20Valley%20Elementary%20School%20District%20%2316%2C%20pursuant%20to%20A.R.S.%20%C2%A7%2015-459.%E2%80%9D%0A%0AAs%20a%20community%20member%2C%20I%20believe%20it%20is%20critical%20that%20the%20Governing%20Board%20openly%20deliberate%20this%20issue%2C%20given%20the%20district%E2%80%99s%20declining%20enrollment%20and%20rising%20tax%20burdens.%20Consolidation%20discussions%20are%20necessary%20to%20ensure%20transparency%20and%20responsible%20decision-making%20for%20our%20students%20and%20taxpayers.%0A%0APlease%20confirm%20receipt%20of%20this%20request%20and%20advise%20whether%20it%20will%20be%20included%20on%20an%20upcoming%20meeting%20agenda.%0A%0ARespectfully%2C%0A%5BYour%20Full%20Name%5D%0A%5BYour%20Address%5D%0A%5BYour%20Phone%20Number%5D">📧
-                Send Pre-Filled Email</a>
-              <button class="btn secondary" id="copy-template">📋 Copy Template</button>
-              <button class="btn ghost" id="copy-emails">Copy Email List</button>
-            </div>
-
-            <div class="email-button-note">
-              <p><strong>📧 Note:</strong> The "Send Pre-Filled Email" button will open your default email app with all
-                the details filled in, but you'll still need to click "Send" in your email app to actually send it.</p>
-            </div>
-
-            <p class="step-description">If the email button doesn't work, copy the template and email addresses
-              separately.</p>
-          </div>
+        <div class="step-content">
+          <p class="step-description">These are the school board officials who receive agenda requests:</p>
+          <pre class="code" id="emails">klee@topockschool.com, jgardner@topockschool.com, dspiegel@topockschool.com, cjuarez@topockschool.com, lhewlett@topockschool.com, tinabobo@topockschool.com</pre>
         </div>
+      </div>
 
-        <!-- Legal Context -->
-        <div class="legal-note-subtle">
-          <p><strong>Legal References:</strong> A.R.S. § 38-431.02 (Open Meeting Law); A.R.S. § 15-459 (Consolidation
-            Statute)</p>
-          <p class="legal-note-secondary">This tool helps Topock residents exercise their rights under Arizona law to
-            request agenda items for public meetings.</p>
+      <!-- Step 4: Send -->
+      <div class="step-container">
+        <div class="step-header">
+          <span class="step-number" aria-hidden="true">4</span>
+          <h3 class="step-title">Send Your Request</h3>
         </div>
+        <div class="step-content">
+          <p class="step-description">Click the button below to open your email app with everything pre-filled. You'll still need to click Send in your email app.</p>
+
+          <div class="btn-primary-row">
+            <a id="mailtoBtn" class="btn"
+              href="mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting&body=">
+              Send Pre-Filled Email
+            </a>
+          </div>
+
+          <div class="btn-secondary-row">
+            <button class="btn secondary" id="copy-template">Copy Template</button>
+            <button class="btn ghost" id="copy-emails">Copy Email Addresses</button>
+          </div>
+
+          <p class="send-note">If "Send Pre-Filled Email" doesn't open your email app, use the copy buttons above to copy the template and email addresses separately, then paste them into your email app manually.</p>
+        </div>
+      </div>
+
+      <!-- Legal Context -->
+      <div class="legal-note-subtle">
+        <p><strong>Legal References:</strong> A.R.S. § 38-431.02 (Arizona Open Meeting Law) &middot; A.R.S. § 15-459 (Consolidation Statute)</p>
+        <p>This tool helps Topock residents exercise their right under Arizona law to request items on public meeting agendas.</p>
+      </div>
     </main>
 
     <footer>
-      <p>After sending your email, consider sharing this link with other Topock residents to amplify our community
-        voice.</p>
-      <p class="muted">Together, we can ensure transparency and responsible decision-making for our students and
-        taxpayers.</p>
+      <p>If you found this tool helpful, you're welcome to share it with other Topock residents who want to participate in board meetings.</p>
+      <p class="muted">Community-built tool — not affiliated with Topock ESD #12. <a href="https://github.com/remixmb/topock-agenda-request" class="link-accent" target="_blank" rel="noopener" aria-label="View source code on GitHub (opens in new tab)">View source code</a>.</p>
     </footer>
   </div>
 
   <script>
-    // Template update function
+    // Update only the signature block at the bottom of the template,
+    // preserving any custom edits the user made to the body text.
     function updateTemplate() {
       const fullName = document.getElementById('fullName').value || '[Your Full Name]';
       const address = document.getElementById('address').value || '[Your Address]';
       const phoneNumber = document.getElementById('phoneNumber').value || '[Your Phone Number]';
 
       const template = document.getElementById('template');
-      const newTemplate = `Dear Superintendent Lee and President Gardner,
+      const current = template.value;
 
-Pursuant to A.R.S. § 38-431.02 (Arizona Open Meeting Law), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
+      // Find the signature marker and only replace from there downward
+      const marker = '\n\nRespectfully,';
+      const markerIdx = current.lastIndexOf(marker);
 
-Agenda Item Requested:
-"Discussion and possible action regarding consolidation of Topock Elementary School District #12 with an adjoining district, including but not limited to Mohave Valley Elementary School District #16, pursuant to A.R.S. § 15-459."
+      if (markerIdx !== -1) {
+        const body = current.substring(0, markerIdx);
+        template.value = body + marker + '\n' + fullName + '\n' + address + '\n' + phoneNumber;
+      }
 
-As a community member, I believe it is critical that the Governing Board openly deliberate this issue, given the district's declining enrollment and rising tax burdens. Consolidation discussions are necessary to ensure transparency and responsible decision-making for our students and taxpayers.
-
-Please confirm receipt of this request and advise whether it will be included on an upcoming meeting agenda.
-
-Respectfully,
-${fullName}
-${address}
-${phoneNumber}`;
-
-      template.value = newTemplate;
-
-      // Update mailto link with new template
       updateMailtoLink();
     }
 
-    // Update mailto link function
     function updateMailtoLink() {
-      // Use the current value of the textarea to support custom edits
-      const templateTextarea = document.getElementById('template');
-      const encodedTemplate = encodeURIComponent(templateTextarea.value);
-      const mailtoBtn = document.getElementById('mailtoBtn');
-      mailtoBtn.href = `mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting&body=${encodedTemplate}`;
+      const body = document.getElementById('template').value;
+      const encoded = encodeURIComponent(body);
+      document.getElementById('mailtoBtn').href =
+        'mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com' +
+        '?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting' +
+        '&body=' + encoded;
     }
 
-    // Copy function
-    function copy(text) {
+    function showCopyNotification(message) {
+      // Update the persistent live region so screen readers announce the result.
+      // The region must already be in the DOM before content changes (aria-live spec).
+      const live = document.getElementById('copy-live');
+      live.textContent = message;
+
+      // Visual toast for sighted users
+      const notification = document.createElement('div');
+      notification.textContent = message;
+      notification.className = 'copy-notification';
+      document.body.appendChild(notification);
+      setTimeout(() => {
+        notification.remove();
+        live.textContent = '';
+      }, 2000);
+    }
+
+    function copy(text, label) {
       navigator.clipboard.writeText(text).then(() => {
-        // Create a temporary notification
-        const notification = document.createElement('div');
-        notification.textContent = 'Copied!';
-        notification.className = 'copy-notification';
-
-        document.body.appendChild(notification);
-
-        setTimeout(() => {
-          notification.remove();
-        }, 2000);
-      }).catch(err => {
-        console.error('Failed to copy: ', err);
+        showCopyNotification(label + ' copied!');
+      }).catch(() => {
         alert('Copy failed. Please select and copy manually.');
       });
     }
 
-    // Add event listeners
     document.addEventListener('DOMContentLoaded', function () {
-      // Form field event listeners
-      document.getElementById('fullName').addEventListener('input', updateTemplate);
+      const nameInput = document.getElementById('fullName');
+      const nameError = document.getElementById('fullName-error');
+
+      // Sync mailto link with the textarea on load
+      updateMailtoLink();
+
+      nameInput.addEventListener('input', function () {
+        updateTemplate();
+        if (this.value.trim()) {
+          nameError.textContent = '';
+        }
+      });
+
+      nameInput.addEventListener('blur', function () {
+        if (!this.value.trim()) {
+          nameError.textContent = 'Please enter your full name.';
+        }
+      });
+
       document.getElementById('address').addEventListener('input', updateTemplate);
       document.getElementById('phoneNumber').addEventListener('input', updateTemplate);
-
-      // Template textarea event listener - update mailto link when user edits template
       document.getElementById('template').addEventListener('input', updateMailtoLink);
 
-      // Copy button event listeners
       document.getElementById('copy-template').addEventListener('click', () =>
-        copy(document.getElementById('template').value)
+        copy(document.getElementById('template').value, 'Template')
       );
 
       document.getElementById('copy-emails').addEventListener('click', () =>
-        copy(document.getElementById('emails').textContent.trim())
+        copy(document.getElementById('emails').textContent.trim(), 'Email addresses')
       );
     });
   </script>
