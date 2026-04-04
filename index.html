@@ -111,13 +111,6 @@
       box-shadow: var(--shadow);
     }
 
-    .main-content > h2 {
-      margin-bottom: 1.25rem;
-      font-size: 1.25rem;
-      color: var(--text-primary);
-      text-align: center;
-    }
-
     /* Info box — used sparingly, once at the top */
     .info-box {
       background: rgba(58, 174, 216, 0.08);
@@ -154,6 +147,10 @@
       display: flex;
       align-items: center;
       gap: 0.875rem;
+    }
+
+    .step-header.is-action {
+      background: var(--accent-primary);
     }
 
     .step-number {
@@ -358,6 +355,18 @@
       width: auto;
     }
 
+    /* Stack secondary buttons full-width on narrow mobile */
+    @media (max-width: 479px) {
+      .btn-secondary-row {
+        flex-direction: column;
+      }
+
+      .btn.secondary,
+      .btn.ghost {
+        width: 100%;
+      }
+    }
+
     .btn:hover {
       filter: brightness(1.1);
       transform: translateY(-1px);
@@ -394,11 +403,6 @@
       margin: 0;
       font-size: 0.85rem;
       color: var(--text-muted);
-    }
-
-    .legal-note-subtle p + p {
-      margin-top: 0.5rem;
-      font-size: 0.8rem;
     }
 
     /* Links */
@@ -492,19 +496,17 @@
     </header>
 
     <main class="main-content">
-      <!-- Single consolidated info box -->
+      <!-- Intro: unique context only — steps explain themselves -->
       <div class="info-box">
-        <p><strong>About this tool:</strong> Fill in your information, review the email template, then send your request to the school board. The template is prepared for a consolidation discussion — you're welcome to edit it for any agenda topic.</p>
-        <p>Before sending, check the <a href="https://www.topockazschool.com" class="link-accent" target="_blank" rel="noopener" aria-label="Topock district website (opens in new tab)">district website</a> for the next scheduled meeting date.</p>
+        <p>The email template requests a public board discussion on district consolidation. Edit it freely for any agenda topic.</p>
+        <p>Check the <a href="https://www.topockazschool.com" class="link-accent" target="_blank" rel="noopener" aria-label="Topock district website (opens in new tab)">district website</a> for the next scheduled meeting date before sending.</p>
       </div>
-
-      <h2>Send Your Request</h2>
 
       <!-- Step 1: Personal Information -->
       <div class="step-container">
         <div class="step-header">
           <span class="step-number" aria-hidden="true">1</span>
-          <h3 class="step-title">Your Information</h3>
+          <h2 class="step-title">Your Information</h2>
         </div>
         <div class="step-content">
           <p class="step-description">Your details will appear automatically at the bottom of the email template.</p>
@@ -526,7 +528,7 @@
               <input type="text" id="address" placeholder="Your address in Topock, AZ">
             </div>
 
-            <p class="privacy-inline"><strong>Privacy:</strong> Your information stays on your device — nothing is stored or sent anywhere. You control what goes in your email before you send it.</p>
+            <p class="privacy-inline"><strong>Privacy:</strong> Your information stays on your device — nothing is stored or tracked.</p>
           </div>
         </div>
       </div>
@@ -535,10 +537,10 @@
       <div class="step-container">
         <div class="step-header">
           <span class="step-number" aria-hidden="true">2</span>
-          <h3 class="step-title">Review &amp; Edit Template</h3>
+          <h2 class="step-title">Review &amp; Edit Template</h2>
         </div>
         <div class="step-content">
-          <p class="step-description">Click in the box below to edit for any agenda topic. Your name, address, and phone will fill in automatically at the bottom.</p>
+          <p class="step-description">The template is editable — click inside to change the topic or wording. Your details fill in automatically at the bottom.</p>
           <textarea id="template" aria-label="Email template — editable">Dear Superintendent Lee and President Gardner,
 
 Pursuant to Arizona Open Meeting Law (A.R.S. § 38-431.02), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
@@ -561,7 +563,7 @@ Respectfully,
       <div class="step-container">
         <div class="step-header">
           <span class="step-number" aria-hidden="true">3</span>
-          <h3 class="step-title">Who to Send To</h3>
+          <h2 class="step-title">Who to Send To</h2>
         </div>
         <div class="step-content">
           <p class="step-description">These are the school board officials who receive agenda requests:</p>
@@ -571,12 +573,12 @@ Respectfully,
 
       <!-- Step 4: Send -->
       <div class="step-container">
-        <div class="step-header">
+        <div class="step-header is-action">
           <span class="step-number" aria-hidden="true">4</span>
-          <h3 class="step-title">Send Your Request</h3>
+          <h2 class="step-title">Send Your Request</h2>
         </div>
         <div class="step-content">
-          <p class="step-description">Click the button below to open your email app with everything pre-filled. You'll still need to click Send in your email app.</p>
+          <p class="step-description">Opens your email app with the template and recipients pre-filled. Review and click Send.</p>
 
           <div class="btn-primary-row">
             <a id="mailtoBtn" class="btn"
@@ -596,8 +598,7 @@ Respectfully,
 
       <!-- Legal Context -->
       <div class="legal-note-subtle">
-        <p><strong>Legal References:</strong> A.R.S. § 38-431.02 (Arizona Open Meeting Law) &middot; A.R.S. § 15-459 (Consolidation Statute)</p>
-        <p>This tool helps Topock residents exercise their right under Arizona law to request items on public meeting agendas.</p>
+        <p>Legal references: A.R.S. § 38-431.02 (Arizona Open Meeting Law) &middot; A.R.S. § 15-459 (Consolidation Statute)</p>
       </div>
     </main>
 
