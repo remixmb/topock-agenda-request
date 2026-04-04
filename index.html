@@ -25,7 +25,6 @@
       --accent-primary: #4fb477;
       --accent-secondary: #3aaed8;
       --border-color: #1e2a3a;
-      --code-bg: #0b1018;
       --code-text: #d0e2ff;
       --radius: 16px;
       --radius-small: 12px;
@@ -240,16 +239,12 @@
       grid-column: 1 / -1;
     }
 
-    /* Inline field error */
+    /* Inline field error — always in flow, empty when no error */
     .field-error {
       color: #f08080;
       font-size: 0.82rem;
       margin-top: 0.35rem;
-      display: none;
-    }
-
-    .field-error.visible {
-      display: block;
+      min-height: 1.2em;
     }
 
     /* Privacy note — inline, not a box */
@@ -307,6 +302,7 @@
 
     /* Buttons */
     .btn-primary-row {
+      display: flex;
       margin: 1.25rem 0 0.75rem;
     }
 
@@ -486,6 +482,9 @@
 </head>
 
 <body>
+  <!-- Persistent live region for copy confirmations; must exist before content is added -->
+  <div id="copy-live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <div class="container">
     <header>
       <h1>Request Agenda Item – Topock ESD #12</h1>
@@ -514,7 +513,7 @@
             <div class="form-group">
               <label for="fullName">Full Name <span aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
               <input type="text" id="fullName" placeholder="Enter your full name" required aria-required="true" aria-describedby="fullName-error">
-              <span id="fullName-error" class="field-error" role="alert">Please enter your full name.</span>
+              <span id="fullName-error" class="field-error" role="alert" aria-atomic="true"></span>
             </div>
 
             <div class="form-group">
@@ -641,13 +640,20 @@ Respectfully,
     }
 
     function showCopyNotification(message) {
+      // Update the persistent live region so screen readers announce the result.
+      // The region must already be in the DOM before content changes (aria-live spec).
+      const live = document.getElementById('copy-live');
+      live.textContent = message;
+
+      // Visual toast for sighted users
       const notification = document.createElement('div');
       notification.textContent = message;
       notification.className = 'copy-notification';
-      notification.setAttribute('role', 'status');
-      notification.setAttribute('aria-live', 'polite');
       document.body.appendChild(notification);
-      setTimeout(() => notification.remove(), 2000);
+      setTimeout(() => {
+        notification.remove();
+        live.textContent = '';
+      }, 2000);
     }
 
     function copy(text, label) {
@@ -668,13 +674,13 @@ Respectfully,
       nameInput.addEventListener('input', function () {
         updateTemplate();
         if (this.value.trim()) {
-          nameError.classList.remove('visible');
+          nameError.textContent = '';
         }
       });
 
       nameInput.addEventListener('blur', function () {
         if (!this.value.trim()) {
-          nameError.classList.add('visible');
+          nameError.textContent = 'Please enter your full name.';
         }
       });
 
