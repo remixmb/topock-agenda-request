@@ -1,6 +1,6 @@
 # Topock — Request Agenda Item
 
-A mobile-first tool that makes it easy for Topock and Golden Shores, Arizona residents to email their school district and request a topic be added to the next Governing Board agenda.
+A mobile-first, privacy-preserving tool that helps Topock and Golden Shores residents draft a request for a future school-board agenda.
 
 **Live tool:** https://remixmb.github.io/topock-agenda-request/
 
@@ -10,18 +10,20 @@ The tool is evergreen — it isn't tied to any one meeting and is meant to be us
 
 1. Resident opens the page on their phone or computer.
 2. Fills in name, address, and phone — the email template auto-populates.
-3. Reviews and edits the template (pre-filled for consolidation discussions, but freely customizable).
-4. Taps "Send" — their email app opens with all six district officials in the To: line.
-5. Hits send. The board receives a formatted, legally-grounded request.
+3. Describes the proposed agenda topic and why it matters.
+4. Taps "Send" — their email app opens with the district's published contact and the editable template.
+5. Reviews the recipients and content, then chooses whether to send.
 
 All data stays on the device. There is no server, no tracking, and no build step.
 
 ## Legal framework
 
-The tool supports residents exercising rights under:
+The tool is informed by:
 
-- **A.R.S. § 38-431.02** — Arizona Open Meeting Law: agenda items must be listed in advance to be discussed or acted on.
-- **A.R.S. § 15-459** — Arizona consolidation statute: school districts may consolidate with neighboring districts.
+- **A.R.S. § 38-431.02** — meeting agendas must identify the matters to be discussed, considered, or decided.
+- **A.R.S. § 38-431.01(H)** — if a public body offers an open call to the public, an individual member may ask that a matter be placed on a future agenda.
+
+These provisions do not require the district to place a resident's requested item on an agenda. See the dated [source notes](SOURCES.md); this project is not legal advice.
 
 ## District contact
 
@@ -33,10 +35,18 @@ The tool supports residents exercising rights under:
 
 Pure HTML, CSS, and vanilla JavaScript. No dependencies, no build. Deploys to GitHub Pages from `main`/root.
 
+## Quality checks
+
+```bash
+npm test
+```
+
+The dependency-free check validates page structure, local references, freshness and legal-boundary copy, the current district contact, and JavaScript syntax. GitHub Actions runs it for every push and pull request.
+
 ## Archive
 
 Historical versions tied to specific meeting dates live in `archive/`. They're kept for reference; the root version is the one to use.
 
 ## License
 
-MIT.
+MIT — see [LICENSE](LICENSE).

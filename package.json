@@ -1,0 +1,11 @@
+{
+  "name": "topock-agenda-request",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A privacy-preserving civic request drafting tool for Topock residents.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/check.mjs"
+  }
+}

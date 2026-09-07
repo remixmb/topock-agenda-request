@@ -1,4 +1,6 @@
-# Asset Generation Guide
+# Historical Asset Generation Guide
+
+> The recipients and meeting details in this file describe the August 2024 campaign assets and are retained only to reproduce that archive. Do not use them for a current request. The root `index.html` and [source notes](SOURCES.md) are the maintained artifacts.
 
 This guide explains how to generate the actual PNG, PDF, and QR code files from the HTML templates.
 

@@ -492,14 +492,15 @@
   <div class="container">
     <header>
       <h1>Request Agenda Item – Topock ESD #12</h1>
-      <p class="muted">Arizona Open Meeting Law gives community members the right to request items be added to the Governing Board meeting agenda.</p>
+      <p class="muted">Draft a clear request for a future Governing Board agenda. The district decides whether to place a requested item.</p>
     </header>
 
     <main class="main-content">
       <!-- Intro: unique context only — steps explain themselves -->
       <div class="info-box">
-        <p>The email template requests a public board discussion on district consolidation. Edit it freely for any agenda topic.</p>
+        <p>The editable template helps you describe a topic and the action you want the Board to consider.</p>
         <p>Check the <a href="https://www.topockazschool.com" class="link-accent" target="_blank" rel="noopener" aria-label="Topock district website (opens in new tab)">district website</a> for the next scheduled meeting date before sending.</p>
+        <p><strong>Information checked September 7, 2026.</strong> Confirm the district contact and meeting details before you send.</p>
       </div>
 
       <!-- Step 1: Personal Information -->
@@ -541,16 +542,16 @@
         </div>
         <div class="step-content">
           <p class="step-description">The template is editable — click inside to change the topic or wording. Your details fill in automatically at the bottom.</p>
-          <textarea id="template" aria-label="Email template — editable">Dear Superintendent Lee and President Gardner,
+          <textarea id="template" aria-label="Email template — editable">Dear Topock ESD #12,
 
-Pursuant to Arizona Open Meeting Law (A.R.S. § 38-431.02), I respectfully request that the following item be placed on the agenda for the next Governing Board meeting of Topock Elementary School District #12:
+Arizona's Open Meeting Law generally limits a public body's discussion or action to matters listed on its meeting agenda. I respectfully ask that the following item be considered for a future Governing Board agenda:
 
 Agenda Item Requested:
-"Discussion and possible action regarding consolidation of Topock Elementary School District #12 with an adjoining district, including but not limited to Mohave Valley Elementary School District #16, pursuant to A.R.S. § 15-459."
+"[Describe the topic and any action you want the Board to consider.]"
 
-Given the district's declining enrollment and rising per-pupil costs, I believe a public board discussion on this matter is warranted to ensure transparency and responsible stewardship of public resources.
+[Briefly explain why this topic matters to students, families, staff, or the community.]
 
-Please confirm receipt of this request and advise whether it will be included on an upcoming meeting agenda.
+Please confirm receipt and let me know whether this request will be included on a future agenda.
 
 Respectfully,
 [Your Full Name]
@@ -566,8 +567,8 @@ Respectfully,
           <h2 class="step-title">Who to Send To</h2>
         </div>
         <div class="step-content">
-          <p class="step-description">These are the school board officials who receive agenda requests:</p>
-          <pre class="code" id="emails">klee@topockschool.com, jgardner@topockschool.com, dspiegel@topockschool.com, cjuarez@topockschool.com, lhewlett@topockschool.com, tinabobo@topockschool.com</pre>
+          <p class="step-description">The district website currently publishes this general contact. Confirm it before sending:</p>
+          <pre class="code" id="emails">tinabobo@topockschool.com</pre>
         </div>
       </div>
 
@@ -582,7 +583,7 @@ Respectfully,
 
           <div class="btn-primary-row">
             <a id="mailtoBtn" class="btn"
-              href="mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting&body=">
+              href="mailto:tinabobo@topockschool.com?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting&body=">
               Send Pre-Filled Email
             </a>
           </div>
@@ -598,7 +599,7 @@ Respectfully,
 
       <!-- Legal Context -->
       <div class="legal-note-subtle">
-        <p>Legal references: A.R.S. § 38-431.02 (Arizona Open Meeting Law) &middot; A.R.S. § 15-459 (Consolidation Statute)</p>
+        <p>Context: <a href="https://www.azleg.gov/ars/38/00431-02.htm" class="link-accent" target="_blank" rel="noopener">A.R.S. § 38-431.02</a> requires agendas to identify matters before a public meeting; it does not require the district to grant a resident's request. <a href="SOURCES.md" class="link-accent">Sources and review notes</a>.</p>
       </div>
     </main>
 
@@ -635,7 +636,7 @@ Respectfully,
       const body = document.getElementById('template').value;
       const encoded = encodeURIComponent(body);
       document.getElementById('mailtoBtn').href =
-        'mailto:klee@topockschool.com,jgardner@topockschool.com,dspiegel@topockschool.com,cjuarez@topockschool.com,lhewlett@topockschool.com,tinabobo@topockschool.com' +
+        'mailto:tinabobo@topockschool.com' +
         '?subject=Request%20to%20Add%20Agenda%20Item%20%E2%80%93%20Board%20Meeting' +
         '&body=' + encoded;
     }
